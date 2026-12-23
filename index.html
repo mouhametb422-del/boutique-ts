@@ -12,12 +12,20 @@
         <h1>Mini-boutique</h1>
         <p>Panier : <span id="compteur" class="compteur">0</span> articles</p>
       </header>
+
       <main class="page">
         <section class="catalogue-section" aria-label="Catalogue de produits">
           <div class="filtres">
             <label class="sr-only" for="recherche">Rechercher un produit</label>
-            <input id="recherche" type="search" placeholder="Rechercher un produit" />
-            <label class="sr-only" for="filtre-categorie">Filtrer par catégorie</label>
+            <input
+              id="recherche"
+              type="search"
+              placeholder="Rechercher un produit"
+            />
+
+            <label class="sr-only" for="filtre-categorie">
+              Filtrer par catégorie
+            </label>
             <select id="filtre-categorie">
               <option value="toutes">Toutes les catégories</option>
               <option value="vetements">Vêtements</option>
@@ -26,15 +34,20 @@
               <option value="maison">Maison</option>
             </select>
           </div>
+
           <div id="catalogue" class="grille" aria-live="polite"></div>
         </section>
+
         <aside id="panier" class="panier">
           <h2>Mon panier</h2>
           <ul id="lignes-panier"></ul>
-          <p class="total">Total : <strong id="total">0 FCFA</strong></p>
+          <p class="total">
+            Total : <strong id="total">0 FCFA</strong>
+          </p>
         </aside>
       </main>
     </div>
+
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
