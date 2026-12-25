@@ -5,7 +5,8 @@ import {
   changerQuantite,
   nombreArticles,
   retirerDuPanier,
-  totalPanier,
+  codeValide,
+  resumeCommande,
 } from "./panier";
 import { estTriValeur, formatPrix, trierProduits } from "./outils";
 import type { LignePanier, Produit } from "./types";
@@ -29,6 +30,14 @@ const filtreCategorie = trouver<HTMLSelectElement>("#filtre-categorie");
 const messagePanierVide = trouver<HTMLParagraphElement>(
   "#message-panier-vide"
 );
+const formPromo = trouver<HTMLFormElement>("#form-promo");
+const champPromo = trouver<HTMLInputElement>("#code-promo");
+const messagePromo = trouver<HTMLElement>("#message-promo");
+const zoneSousTotal = trouver<HTMLElement>("#sous-total");
+const zoneRemise = trouver<HTMLElement>("#remise");
+const zoneLivraison = trouver<HTMLElement>("#livraison");
+
+let codeApplique = "";
 const filtreTri = trouver<HTMLSelectElement>("#tri");
 const boutonViderPanier = trouver<HTMLButtonElement>(
   "#vider-panier"
@@ -112,7 +121,13 @@ function afficherPanier(): void {
   const lignes = panier.map(creerLignePanier);
   listePanier.replaceChildren(...lignes);
 
-  zoneTotal.textContent = formatPrix(totalPanier(panier));
+const resume = resumeCommande(panier, codeApplique);
+
+zoneSousTotal.textContent = formatPrix(resume.sousTotal);
+zoneRemise.textContent = formatPrix(resume.remise);
+zoneLivraison.textContent =
+  resume.livraison === 0 ? "Offerte" : formatPrix(resume.livraison);
+zoneTotal.textContent = formatPrix(resume.total);
   compteur.textContent = String(nombreArticles(panier));
 
   messagePanierVide.hidden = panier.length > 0;
@@ -157,3 +172,16 @@ boutonViderPanier.addEventListener("click", () => {
   afficherCatalogue();
 });
 filtreTri.addEventListener("change", afficherCatalogue);
+formPromo.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  if (codeValide(champPromo.value)) {
+    codeApplique = champPromo.value.trim().toUpperCase();
+    messagePromo.textContent = "Code TERANGA10 appliqué : 10 % de remise.";
+  } else {
+    codeApplique = "";
+    messagePromo.textContent = "Code inconnu.";
+  }
+
+  afficherPanier();
+});

@@ -55,9 +55,21 @@
   </button>
 
   <ul id="lignes-panier"></ul>
-          <p class="total">
-            Total : <strong id="total">0 FCFA</strong>
-          </p>
+          <form id="form-promo">
+  <label for="code-promo">Code promo</label>
+  <input id="code-promo" type="text" placeholder="Code promo" />
+  <button type="submit">Appliquer</button>
+</form>
+
+<p id="message-promo" aria-live="polite"></p>
+
+<p>Sous-total : <strong id="sous-total">0 FCFA</strong></p>
+<p>Remise : <strong id="remise">0 FCFA</strong></p>
+<p>Livraison : <strong id="livraison">0 FCFA</strong></p>
+
+<p class="total">
+  Total : <strong id="total">0 FCFA</strong>
+</p>
         </aside>
       </main>
     </div>
