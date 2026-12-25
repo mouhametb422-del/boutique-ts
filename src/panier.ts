@@ -8,6 +8,12 @@ export function ajouterAuPanier(
     (ligne) => ligne.produit.id === produit.id,
   );
 
+  const quantite = ligneExistante?.quantite ?? 0;
+
+  if (quantite >= produit.stock) {
+    return panier;
+  }
+
   if (ligneExistante) {
     return panier.map((ligne) =>
       ligne.produit.id === produit.id

@@ -49,21 +49,28 @@ function creerCarte(produit: Produit): HTMLElement {
   const bouton = document.createElement("button");
   bouton.type = "button";
 
-  if (produit.stock === 0) {
-    bouton.textContent = "Épuisé";
-    bouton.disabled = true;
-  } else {
-    bouton.textContent = "Ajouter au panier";
-    bouton.addEventListener("click", () => {
-      panier = ajouterAuPanier(panier, produit);
-      afficherPanier();
-    });
-  }
+  const quantite = panier.find(
+    (ligne) => ligne.produit.id === produit.id,
+  )?.quantite ?? 0;
+
+  const limiteAtteinte = quantite >= produit.stock;
+
+  bouton.disabled = limiteAtteinte;
+  bouton.textContent =
+    produit.stock === 0
+      ? "Épuisé"
+      : limiteAtteinte
+        ? "Stock atteint"
+        : "Ajouter au panier";
+
+  bouton.addEventListener("click", () => {
+    panier = ajouterAuPanier(panier, produit);
+    afficherPanier();
+  });
 
   article.append(titre, prix, bouton);
   return article;
 }
-
 function creerLignePanier(ligne: LignePanier): HTMLLIElement {
   const element = document.createElement("li");
 
@@ -128,4 +135,5 @@ afficherPanier();
 boutonViderPanier.addEventListener("click", () => {
   panier = [];
   afficherPanier();
+  afficherCatalogue();
 });
