@@ -7,7 +7,7 @@ import {
   retirerDuPanier,
   totalPanier,
 } from "./panier";
-import { formatPrix } from "./outils";
+import { estTriValeur, formatPrix, trierProduits } from "./outils";
 import type { LignePanier, Produit } from "./types";
 
 function trouver<T extends HTMLElement>(selecteur: string): T {
@@ -29,7 +29,7 @@ const filtreCategorie = trouver<HTMLSelectElement>("#filtre-categorie");
 const messagePanierVide = trouver<HTMLParagraphElement>(
   "#message-panier-vide"
 );
-
+const filtreTri = trouver<HTMLSelectElement>("#tri");
 const boutonViderPanier = trouver<HTMLButtonElement>(
   "#vider-panier"
 );
@@ -132,7 +132,9 @@ function produitsAffiches(): Produit[] {
 }
 
 function afficherCatalogue(): void {
-  const produits = produitsAffiches();
+      const valeurTri = filtreTri.value;
+    const tri = estTriValeur(valeurTri) ? valeurTri : "ordre";
+    const produits = trierProduits(produitsAffiches(), tri);
 
   if (produits.length === 0) {
     zoneCatalogue.textContent =
@@ -154,3 +156,4 @@ boutonViderPanier.addEventListener("click", () => {
   afficherPanier();
   afficherCatalogue();
 });
+filtreTri.addEventListener("change", afficherCatalogue);

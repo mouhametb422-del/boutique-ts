@@ -34,7 +34,14 @@
               <option value="maison">Maison</option>
             </select>
           </div>
+          <label class="sr-only" for="tri">Trier les produits</label>
 
+          <select id="tri">
+            <option value="ordre">Ordre du catalogue</option>
+            <option value="prix-asc">Prix croissant</option>
+            <option value="prix-desc">Prix décroissant</option>
+            <option value="nom">Nom (A à Z)</option>
+          </select>
           <div id="catalogue" class="grille" aria-live="polite"></div>
         </section>
 
