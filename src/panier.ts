@@ -42,3 +42,23 @@ export function totalPanier(panier: LignePanier[]): number {
     0,
   );
 }
+export function changerQuantite(
+  panier: LignePanier[],
+  idProduit: number,
+  ecart: number,
+): LignePanier[] {
+  return panier
+    .map((ligne) => {
+      if (ligne.produit.id !== idProduit) {
+        return ligne;
+      }
+
+      const quantite = Math.max(
+        0,
+        Math.min(ligne.quantite + ecart, ligne.produit.stock),
+      );
+
+      return { ...ligne, quantite };
+    })
+    .filter((ligne) => ligne.quantite > 0);
+}
