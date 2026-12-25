@@ -38,9 +38,16 @@
           <div id="catalogue" class="grille" aria-live="polite"></div>
         </section>
 
-        <aside id="panier" class="panier">
-          <h2>Mon panier</h2>
-          <ul id="lignes-panier"></ul>
+        <aside class="panier">
+  <h2>Mon panier</h2>
+
+  <p id="message-panier-vide">Votre panier est vide.</p>
+
+  <button id="vider-panier" type="button" disabled>
+    Vider le panier
+  </button>
+
+  <ul id="lignes-panier"></ul>
           <p class="total">
             Total : <strong id="total">0 FCFA</strong>
           </p>

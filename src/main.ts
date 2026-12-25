@@ -25,6 +25,13 @@ const zoneTotal = trouver<HTMLElement>("#total");
 const compteur = trouver<HTMLSpanElement>("#compteur");
 const champRecherche = trouver<HTMLInputElement>("#recherche");
 const filtreCategorie = trouver<HTMLSelectElement>("#filtre-categorie");
+const messagePanierVide = trouver<HTMLParagraphElement>(
+  "#message-panier-vide"
+);
+
+const boutonViderPanier = trouver<HTMLButtonElement>(
+  "#vider-panier"
+);
 
 let panier: LignePanier[] = [];
 
@@ -80,10 +87,13 @@ function creerLignePanier(ligne: LignePanier): HTMLLIElement {
 function afficherPanier(): void {
   const lignes = panier.map(creerLignePanier);
   listePanier.replaceChildren(...lignes);
+
   zoneTotal.textContent = formatPrix(totalPanier(panier));
   compteur.textContent = String(nombreArticles(panier));
-}
 
+  messagePanierVide.hidden = panier.length > 0;
+  boutonViderPanier.disabled = panier.length === 0;
+}
 function produitsAffiches(): Produit[] {
   const recherche = champRecherche.value.trim().toLowerCase();
   const categorie = filtreCategorie.value;
@@ -115,3 +125,7 @@ filtreCategorie.addEventListener("change", afficherCatalogue);
 
 afficherCatalogue();
 afficherPanier();
+boutonViderPanier.addEventListener("click", () => {
+  panier = [];
+  afficherPanier();
+});
