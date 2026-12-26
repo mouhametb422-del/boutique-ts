@@ -8,7 +8,7 @@ import {
   codeValide,
   resumeCommande,
 } from "./panier";
-import { estTriValeur, formatPrix, trierProduits } from "./outils";
+import { estTriValeur, formatPrix, trierProduits, texteVersPanier } from "./outils";
 import type { LignePanier, Produit } from "./types";
 
 function trouver<T extends HTMLElement>(selecteur: string): T {
@@ -43,7 +43,18 @@ const boutonViderPanier = trouver<HTMLButtonElement>(
   "#vider-panier"
 );
 
-let panier: LignePanier[] = [];
+const CLE_PANIER = "boutique-panier";
+
+function chargerPanier(): LignePanier[] {
+  try {
+    const texte = localStorage.getItem(CLE_PANIER);
+    return texte ? texteVersPanier(texte, catalogue) : [];
+  } catch {
+    return [];
+  }
+}
+
+let panier: LignePanier[] = chargerPanier();
 
 function creerCarte(produit: Produit): HTMLElement {
   const article = document.createElement("article");
@@ -132,6 +143,7 @@ zoneTotal.textContent = formatPrix(resume.total);
 
   messagePanierVide.hidden = panier.length > 0;
   boutonViderPanier.disabled = panier.length === 0;
+  sauvegarderPanier();
 }
 function produitsAffiches(): Produit[] {
   const recherche = champRecherche.value.trim().toLowerCase();
@@ -185,3 +197,15 @@ formPromo.addEventListener("submit", (event) => {
 
   afficherPanier();
 });
+function sauvegarderPanier(): void {
+  const donnees = panier.map((ligne) => ({
+    id: ligne.produit.id,
+    quantite: ligne.quantite,
+  }));
+
+  try {
+    localStorage.setItem(CLE_PANIER, JSON.stringify(donnees));
+  } catch {
+    console.warn("Impossible de sauvegarder le panier.");
+  }
+}

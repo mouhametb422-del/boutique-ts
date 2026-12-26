@@ -33,4 +33,48 @@ export function trierProduits(
       return copie;
   }
 }
-import type { Produit, Tri } from "./types";
+import type { Produit, Tri, LignePanier } from "./types";
+export function texteVersPanier(
+  texte: string,
+  catalogue: Produit[],
+): LignePanier[] {
+  try {
+    const donnees: unknown = JSON.parse(texte);
+
+    if (!Array.isArray(donnees)) return [];
+
+    const panier: LignePanier[] = [];
+
+    for (const entree of donnees) {
+      if (
+        typeof entree !== "object" ||
+        entree === null ||
+        !("id" in entree) ||
+        !("quantite" in entree)
+      ) continue;
+
+      const { id, quantite } = entree;
+
+      if (
+        typeof id !== "number" ||
+        typeof quantite !== "number" ||
+        !Number.isInteger(quantite) ||
+        quantite <= 0
+      ) continue;
+
+      const produit = catalogue.find((p) => p.id === id);
+
+      if (!produit || produit.stock <= 0) continue;
+      if (panier.some((ligne) => ligne.produit.id === id)) continue;
+
+      panier.push({
+        produit,
+        quantite: Math.min(quantite, produit.stock),
+      });
+    }
+
+    return panier;
+  } catch {
+    return [];
+  }
+}
