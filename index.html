@@ -34,16 +34,42 @@
               <option value="maison">Maison</option>
             </select>
           </div>
+          <label class="sr-only" for="tri">Trier les produits</label>
 
+          <select id="tri">
+            <option value="ordre">Ordre du catalogue</option>
+            <option value="prix-asc">Prix croissant</option>
+            <option value="prix-desc">Prix décroissant</option>
+            <option value="nom">Nom (A à Z)</option>
+          </select>
           <div id="catalogue" class="grille" aria-live="polite"></div>
         </section>
 
-        <aside id="panier" class="panier">
-          <h2>Mon panier</h2>
-          <ul id="lignes-panier"></ul>
-          <p class="total">
-            Total : <strong id="total">0 FCFA</strong>
-          </p>
+        <aside class="panier">
+  <h2>Mon panier</h2>
+
+  <p id="message-panier-vide">Votre panier est vide.</p>
+
+  <button id="vider-panier" type="button" disabled>
+    Vider le panier
+  </button>
+
+  <ul id="lignes-panier"></ul>
+          <form id="form-promo">
+  <label for="code-promo">Code promo</label>
+  <input id="code-promo" type="text" placeholder="Code promo" />
+  <button type="submit">Appliquer</button>
+</form>
+
+<p id="message-promo" aria-live="polite"></p>
+
+<p>Sous-total : <strong id="sous-total">0 FCFA</strong></p>
+<p>Remise : <strong id="remise">0 FCFA</strong></p>
+<p>Livraison : <strong id="livraison">0 FCFA</strong></p>
+
+<p class="total">
+  Total : <strong id="total">0 FCFA</strong>
+</p>
         </aside>
       </main>
     </div>

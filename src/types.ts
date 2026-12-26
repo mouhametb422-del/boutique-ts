@@ -14,3 +14,14 @@ export type LignePanier = {
   produit: Produit;
   quantite: number;
 };
+export type Tri =
+  | "ordre"
+  | "prix-asc"
+  | "prix-desc"
+  | "nom";
+  export type Resume = {
+  sousTotal: number;
+  remise: number;
+  livraison: number;
+  total: number;
+};
